@@ -106,33 +106,8 @@ const App: React.FC = () => {
   };
   const substackUrl = socialLinks.substack;
 
-  // `url` is the published write-up. Entries without one are shown as in preparation.
-  const publications: { type: string; title: string; summary: string; status: string; url?: string }[] = [
-    {
-      type: "Nature 2021 · Decomposition",
-      title: "AlphaFold & the Protein Folding Revolution",
-      summary: "A public breakdown of AlphaFold2 (Jumper et al., Nature 596, 2021): what the network computes, how it was evaluated at CASP14, where it still fails, and why the result matters for biology.",
-      status: "In preparation",
-    },
-    {
-      type: "WIPO · Patent Analysis",
-      title: "Next-Gen Battery Cathode Architecture",
-      summary: "Decomposing a WIPO-published patent application on lithium-ion cathode materials: the claims, the prior-art landscape, and what it implies for energy storage.",
-      status: "In preparation",
-    },
-    {
-      type: "Nature 2023 · Decomposition",
-      title: "Room-Temperature Superconductivity: Claims vs. Evidence",
-      summary: "The 2023 claims examined side by side: the nitrogen-doped lutetium hydride paper (Dasenbrock-Gammon et al., Nature, March 2023; retracted November 2023) and the LK-99 preprints (arXiv, July 2023, never peer-reviewed). What was measured, what failed to replicate, and what the episode says about scientific epistemology.",
-      status: "In preparation",
-    },
-    {
-      type: "WIPO · Patent Analysis",
-      title: "Neuromorphic Computing Architecture Patent",
-      summary: "An analysis of a WIPO-published neuromorphic chip patent application, tracing the gap between the model of computation it claims and the constraints of physical implementation.",
-      status: "In preparation",
-    },
-  ];
+  // Add an entry here when a decomposition is published. `url` points to the write-up.
+  const publications: { type: string; title: string; summary: string; url: string }[] = [];
 
   const activities = [
     {
@@ -625,35 +600,31 @@ const App: React.FC = () => {
             </div>
 
             <div className="md:w-2/3 space-y-4">
-              {publications.map((pub, i) => {
-                const inner = (
-                  <>
-                    <div className="flex justify-between items-start gap-4 mb-3">
-                      <span className="text-haus-accent font-mono text-xs uppercase tracking-widest">{pub.type}</span>
-                      <span className="text-gray-600 font-mono text-xs shrink-0">{pub.status}</span>
-                    </div>
-                    <h3 className="text-white font-serif text-xl mb-3 group-hover:text-haus-accent transition-colors leading-snug">
-                      {pub.title}
-                    </h3>
-                    <p className="text-gray-500 text-sm leading-relaxed">{pub.summary}</p>
-                    {pub.url && (
-                      <div className="mt-4 flex items-center gap-2 text-gray-600 group-hover:text-haus-accent transition-colors">
-                        <span className="font-mono text-xs uppercase tracking-widest">Read Full Decomposition</span>
-                        <span className="text-sm">→</span>
-                      </div>
-                    )}
-                  </>
-                );
-                const cls = "block border border-haus-gray p-6 bg-haus-black hover:border-haus-accent hover:bg-neutral-900/40 transition-all group";
-                return pub.url ? (
-                  <a key={i} href={pub.url} target="_blank" rel="noopener noreferrer" className={cls} ref={addToReveal}>{inner}</a>
-                ) : (
-                  <div key={i} className={cls} ref={addToReveal}>{inner}</div>
-                );
-              })}
+              {publications.map((pub, i) => (
+                <a
+                  key={i}
+                  href={pub.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block border border-haus-gray p-6 bg-haus-black hover:border-haus-accent hover:bg-neutral-900/40 transition-all group"
+                  ref={addToReveal}
+                >
+                  <span className="block text-haus-accent font-mono text-xs uppercase tracking-widest mb-3">{pub.type}</span>
+                  <h3 className="text-white font-serif text-xl mb-3 group-hover:text-haus-accent transition-colors leading-snug">
+                    {pub.title}
+                  </h3>
+                  <p className="text-gray-500 text-sm leading-relaxed">{pub.summary}</p>
+                  <div className="mt-4 flex items-center gap-2 text-gray-600 group-hover:text-haus-accent transition-colors">
+                    <span className="font-mono text-xs uppercase tracking-widest">Read Full Decomposition</span>
+                    <span className="text-sm">→</span>
+                  </div>
+                </a>
+              ))}
 
               <div className="border border-dashed border-haus-gray p-6 text-center" ref={addToReveal}>
-                <p className="text-gray-700 font-mono text-xs uppercase tracking-widest">More decompositions in progress</p>
+                <p className="text-gray-700 font-mono text-xs uppercase tracking-widest">
+                  {publications.length ? "More decompositions in progress" : "The first decompositions are in progress"}
+                </p>
               </div>
             </div>
           </div>
