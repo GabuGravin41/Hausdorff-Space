@@ -6,7 +6,6 @@ import { IdeaSeparation } from '../types';
 const OPENROUTER_ENDPOINT = import.meta.env.DEV
   ? "http://localhost:3001/api/openrouter"
   : "/api/openrouter";
-const MODEL = "deepseek/deepseek-chat"; // Free Deepseek variant
 
 /**
  * Performs a topological separation of ideas using OpenRouter with Deepseek.
@@ -52,7 +51,6 @@ Input Text:
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: MODEL,
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },
@@ -69,7 +67,7 @@ Input Text:
       
       // Provide user-friendly error messages
       if (response.status === 401) {
-        throw new Error("API key is invalid. Please check your VITE_OPENROUTER_API_KEY environment variable.");
+        throw new Error("API key is invalid. Please check the OPENROUTER_API_KEY environment variable.");
       } else if (response.status === 429) {
         throw new Error("Rate limit exceeded. Please try again in a few moments.");
       } else if (response.status >= 500) {

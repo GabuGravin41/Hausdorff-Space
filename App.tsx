@@ -90,41 +90,47 @@ const App: React.FC = () => {
   const revealRefs = useRef<(HTMLElement | null)[]>([]);
 
   const contactEmail = "hausdorfspaceT2@gmail.com";
-  const substackUrl = "https://substack.com";
   const membershipFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLScmdopUeMBSdi4KKrpbeohZWvrQAGJPDW7n-HtUORa-lXnq0w/viewform?usp=publish-editor";
 
-  const socialLinks = {
-    substack: substackUrl,
-    linkedin: "https://www.linkedin.com",
-    instagram: "https://www.instagram.com",
-    tiktok: "https://www.tiktok.com",
-    youtube: "https://www.youtube.com",
-  };
+  // Nolad (Nothing Lost After Deadline) — the collective's ML documentation project.
+  const noladUrl = "https://nolad.vercel.app";
 
-  const publications = [
+  // Set a URL to show the link. Links left as null are hidden rather than
+  // pointing at a platform's home page.
+  const socialLinks: Record<'substack' | 'linkedin' | 'instagram' | 'tiktok' | 'youtube', string | null> = {
+    substack: null,
+    linkedin: null,
+    instagram: null,
+    tiktok: null,
+    youtube: null,
+  };
+  const substackUrl = socialLinks.substack;
+
+  // `url` is the published write-up. Entries without one are shown as in preparation.
+  const publications: { type: string; title: string; summary: string; status: string; url?: string }[] = [
     {
-      type: "Nature 2023 · Decomposition",
+      type: "Nature 2021 · Decomposition",
       title: "AlphaFold & the Protein Folding Revolution",
-      summary: "A public breakdown of the AlphaFold2 landmark — what the algorithm actually does, where it still fails, and why this is one of the most consequential results in modern biology.",
-      date: "Mar 2024",
+      summary: "A public breakdown of AlphaFold2 (Jumper et al., Nature 596, 2021): what the network computes, how it was evaluated at CASP14, where it still fails, and why the result matters for biology.",
+      status: "In preparation",
     },
     {
-      type: "WIPO Feb 2024 · Patent Analysis",
+      type: "WIPO · Patent Analysis",
       title: "Next-Gen Battery Cathode Architecture",
-      summary: "Decomposing a February WIPO patent on lithium-ion cathode materials. We examine the claims, prior art landscape, and what this means for the global energy transition.",
-      date: "Feb 2024",
+      summary: "Decomposing a WIPO-published patent application on lithium-ion cathode materials: the claims, the prior-art landscape, and what it implies for energy storage.",
+      status: "In preparation",
     },
     {
       type: "Nature 2023 · Decomposition",
       title: "Room-Temperature Superconductivity: Claims vs. Evidence",
-      summary: "Critical anatomy of the controversial LK-99 and related papers from Nature 2023. A rigorous look at what the results showed, what was retracted, and what it tells us about scientific epistemology.",
-      date: "Jan 2024",
+      summary: "The 2023 claims examined side by side: the nitrogen-doped lutetium hydride paper (Dasenbrock-Gammon et al., Nature, March 2023; retracted November 2023) and the LK-99 preprints (arXiv, July 2023, never peer-reviewed). What was measured, what failed to replicate, and what the episode says about scientific epistemology.",
+      status: "In preparation",
     },
     {
-      type: "WIPO Feb 2024 · Patent Analysis",
+      type: "WIPO · Patent Analysis",
       title: "Neuromorphic Computing Architecture Patent",
-      summary: "An analysis of a WIPO neuromorphic chip patent — tracing the gap between the theoretical model of computation and the engineering constraints of physical implementation.",
-      date: "Feb 2024",
+      summary: "An analysis of a WIPO-published neuromorphic chip patent application, tracing the gap between the model of computation it claims and the constraints of physical implementation.",
+      status: "In preparation",
     },
   ];
 
@@ -189,6 +195,7 @@ const App: React.FC = () => {
     { label: 'Team', href: '#team' },
     { label: 'Publications', href: '#publications' },
     { label: 'Activities', href: '#activities' },
+    { label: 'Projects', href: '#projects' },
     { label: 'Colloquium', href: '#colloquium' },
     { label: 'Support', href: '#support' },
   ];
@@ -280,8 +287,8 @@ const App: React.FC = () => {
                 {link.label}
               </a>
             ))}
-            <a href={socialLinks.substack} target="_blank" rel="noreferrer" className="text-gray-300 hover:text-white font-mono text-xs uppercase tracking-widest transition-colors border border-gray-700 px-3 py-1.5 hover:border-white">
-              Substack
+            <a href={noladUrl} target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-white font-mono text-xs uppercase tracking-widest transition-colors border border-gray-700 px-3 py-1.5 hover:border-white">
+              Nolad ↗
             </a>
             <a href={membershipFormUrl} target="_blank" rel="noreferrer" className="text-haus-accent hover:text-white font-mono text-xs uppercase tracking-widest transition-colors border border-haus-accent px-3 py-1.5 hover:bg-haus-accent">
               Join
@@ -319,8 +326,8 @@ const App: React.FC = () => {
                 </a>
               ))}
             </div>
-            <a href={socialLinks.substack} target="_blank" rel="noreferrer" className="mt-5 block text-center text-gray-200 border border-white/30 rounded-lg px-4 py-2 font-mono text-xs uppercase tracking-widest hover:bg-white/10 transition-colors">
-              Read Substack
+            <a href={noladUrl} target="_blank" rel="noopener noreferrer" className="mt-5 block text-center text-gray-200 border border-white/30 rounded-lg px-4 py-2 font-mono text-xs uppercase tracking-widest hover:bg-white/10 transition-colors">
+              Nolad ↗
             </a>
             <a href={membershipFormUrl} target="_blank" rel="noreferrer" className="mt-3 block text-center text-haus-accent border border-haus-accent/70 rounded-lg px-4 py-2 font-mono text-xs uppercase tracking-widest hover:bg-haus-accent hover:text-white transition-colors">
               Apply to Join
@@ -345,8 +352,13 @@ const App: React.FC = () => {
             <a href="#manifesto" className="inline-block border border-white text-white px-7 py-3 font-mono text-sm hover:bg-white hover:text-black transition-all">
               READ THE MANIFESTO
             </a>
-            <a href={socialLinks.substack} target="_blank" rel="noreferrer" className="inline-block border border-white/40 text-gray-100 px-7 py-3 font-mono text-sm hover:border-white hover:bg-white/10 transition-all">
-              READ SUBSTACK
+            {substackUrl && (
+              <a href={substackUrl} target="_blank" rel="noopener noreferrer" className="inline-block border border-white/40 text-gray-100 px-7 py-3 font-mono text-sm hover:border-white hover:bg-white/10 transition-all">
+                READ SUBSTACK
+              </a>
+            )}
+            <a href="#projects" className="inline-block border border-white/40 text-gray-100 px-7 py-3 font-mono text-sm hover:border-white hover:bg-white/10 transition-all">
+              OUR PROJECTS
             </a>
           </div>
         </div>
@@ -540,6 +552,48 @@ const App: React.FC = () => {
         </div>
       </section>
 
+      {/* ─── PROJECTS ─── */}
+      <section id="projects" className="py-24 bg-haus-black border-b border-haus-gray scroll-mt-20">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <ScrambleHeader
+              text="Projects"
+              className="text-3xl font-serif text-white mb-4"
+              refCallback={addToReveal}
+            />
+            <p className="text-gray-500 font-mono text-xs uppercase tracking-widest">Work that outlives the meeting</p>
+          </div>
+
+          <a
+            href={noladUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block border border-haus-gray p-8 md:p-12 bg-haus-black hover:border-haus-accent transition-all group relative overflow-hidden"
+            ref={addToReveal}
+          >
+            <div className="absolute top-0 left-0 h-0.5 w-0 group-hover:w-full bg-gradient-to-r from-haus-accent to-transparent transition-all duration-500"></div>
+            <div className="flex flex-col md:flex-row md:items-start gap-8">
+              <div className="md:w-1/3">
+                <p className="text-haus-accent font-mono text-xs uppercase tracking-widest mb-3">Machine learning · Open documentation</p>
+                <h3 className="text-4xl text-white font-serif mb-2 group-hover:text-haus-accent transition-colors">Nolad</h3>
+                <p className="text-gray-400 font-serif italic">Nothing Lost After Deadline</p>
+              </div>
+              <div className="md:w-2/3">
+                <p className="text-gray-300 leading-relaxed mb-4">
+                  Kaggle competitions produce some of the strongest machine learning solutions in existence, built under hard limits on compute and inference time. When a competition closes, those solutions are left in forum threads and notebooks, and most are never read again.
+                </p>
+                <p className="text-gray-400 text-sm leading-relaxed mb-6">
+                  Nolad documents the deployable ones. Each report explains the domain problem, the data, every technique from its mathematics up, and what it would take to run the solution in a clinic, a lab or a factory. Code and data stay with their authors; Nolad links to them and credits the people who built them.
+                </p>
+                <span className="inline-flex items-center gap-2 border border-haus-accent text-haus-accent font-mono text-xs px-4 py-3 group-hover:bg-haus-accent group-hover:text-white transition-all uppercase tracking-widest">
+                  Open Nolad <span>↗</span>
+                </span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
       {/* ─── PUBLICATIONS ─── */}
       <section id="publications" className="py-24 bg-haus-black border-b border-haus-gray scroll-mt-20">
         <div className="max-w-6xl mx-auto px-6">
@@ -555,41 +609,48 @@ const App: React.FC = () => {
                 We decompose the top 100 papers published in <span className="text-gray-300">Nature 2023</span> and the first 100 patents filed at <span className="text-gray-300">WIPO in February</span> — making niche, domain-specific knowledge accessible to the broader public.
               </p>
               <p className="text-gray-600 text-xs leading-relaxed mb-8">
-                Full write-ups, reviews, and critical analyses published on Substack.
+                Full write-ups, reviews, and critical analyses will be published on Substack as each decomposition is completed.
               </p>
-              <a
-                href={socialLinks.substack}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 border border-haus-accent text-haus-accent font-mono text-xs px-4 py-3 hover:bg-haus-accent hover:text-white transition-all uppercase tracking-widest"
-              >
-                Read on Substack
-                <span>→</span>
-              </a>
+              {substackUrl && (
+                <a
+                  href={substackUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-haus-accent text-haus-accent font-mono text-xs px-4 py-3 hover:bg-haus-accent hover:text-white transition-all uppercase tracking-widest"
+                >
+                  Read on Substack
+                  <span>→</span>
+                </a>
+              )}
             </div>
 
             <div className="md:w-2/3 space-y-4">
-              {publications.map((pub, i) => (
-                <div
-                  key={i}
-                  className="border border-haus-gray p-6 bg-haus-black hover:border-haus-accent hover:bg-neutral-900/40 transition-all group cursor-pointer"
-                  ref={addToReveal}
-                  onClick={() => window.open(socialLinks.substack, '_blank')}
-                >
-                  <div className="flex justify-between items-start mb-3">
-                    <span className="text-haus-accent font-mono text-xs uppercase tracking-widest">{pub.type}</span>
-                    <span className="text-gray-700 font-mono text-xs">{pub.date}</span>
-                  </div>
-                  <h3 className="text-white font-serif text-xl mb-3 group-hover:text-haus-accent transition-colors leading-snug">
-                    {pub.title}
-                  </h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">{pub.summary}</p>
-                  <div className="mt-4 flex items-center gap-2 text-gray-700 group-hover:text-haus-accent transition-colors">
-                    <span className="font-mono text-xs uppercase tracking-widest">Read Full Decomposition</span>
-                    <span className="text-sm">→</span>
-                  </div>
-                </div>
-              ))}
+              {publications.map((pub, i) => {
+                const inner = (
+                  <>
+                    <div className="flex justify-between items-start gap-4 mb-3">
+                      <span className="text-haus-accent font-mono text-xs uppercase tracking-widest">{pub.type}</span>
+                      <span className="text-gray-600 font-mono text-xs shrink-0">{pub.status}</span>
+                    </div>
+                    <h3 className="text-white font-serif text-xl mb-3 group-hover:text-haus-accent transition-colors leading-snug">
+                      {pub.title}
+                    </h3>
+                    <p className="text-gray-500 text-sm leading-relaxed">{pub.summary}</p>
+                    {pub.url && (
+                      <div className="mt-4 flex items-center gap-2 text-gray-600 group-hover:text-haus-accent transition-colors">
+                        <span className="font-mono text-xs uppercase tracking-widest">Read Full Decomposition</span>
+                        <span className="text-sm">→</span>
+                      </div>
+                    )}
+                  </>
+                );
+                const cls = "block border border-haus-gray p-6 bg-haus-black hover:border-haus-accent hover:bg-neutral-900/40 transition-all group";
+                return pub.url ? (
+                  <a key={i} href={pub.url} target="_blank" rel="noopener noreferrer" className={cls} ref={addToReveal}>{inner}</a>
+                ) : (
+                  <div key={i} className={cls} ref={addToReveal}>{inner}</div>
+                );
+              })}
 
               <div className="border border-dashed border-haus-gray p-6 text-center" ref={addToReveal}>
                 <p className="text-gray-700 font-mono text-xs uppercase tracking-widest">More decompositions in progress</p>
@@ -750,7 +811,7 @@ const App: React.FC = () => {
             ].map((tier, i) => (
               <a
                 key={i}
-                href={`mailto:${contactEmail}?subject=Donation - ${tier.label}&body=Hi Hausdorff Space, I would like to donate ${tier.amount} to support ${tier.desc}.`}
+                href={`mailto:${contactEmail}?subject=${encodeURIComponent(`Donation - ${tier.label}`)}&body=${encodeURIComponent(`Hi Hausdorff Space, I would like to donate ${tier.amount} (${tier.label}: ${tier.desc.toLowerCase()}).`)}`}
                 className="border border-haus-gray p-4 text-center hover:border-haus-accent hover:bg-neutral-900/40 transition-all group"
               >
                 <div className="text-white font-mono font-bold text-lg mb-1 group-hover:text-haus-accent transition-colors">{tier.amount}</div>
@@ -762,7 +823,7 @@ const App: React.FC = () => {
 
           <div className="text-center" ref={addToReveal}>
             <a
-              href={`mailto:${contactEmail}?subject=Custom Donation - Hausdorff Space&body=Hi Hausdorff Space, I'd like to contribute a custom amount.`}
+              href={`mailto:${contactEmail}?subject=${encodeURIComponent('Custom Donation - Hausdorff Space')}&body=${encodeURIComponent("Hi Hausdorff Space, I'd like to contribute a custom amount.")}`}
               className="inline-block border border-white/20 text-gray-400 font-mono text-xs px-6 py-3 hover:border-haus-accent hover:text-haus-accent transition-all uppercase tracking-widest"
             >
               Custom Amount — Email Us
@@ -843,17 +904,18 @@ const App: React.FC = () => {
               <h4 className="text-gray-400 font-mono text-xs uppercase tracking-widest mb-4">Follow the Work</h4>
               <div className="space-y-3">
                 {[
+                  { label: "Nolad", url: noladUrl, desc: "ML solutions, documented" },
                   { label: "Substack", url: socialLinks.substack, desc: "Essays & paper decompositions" },
                   { label: "LinkedIn", url: socialLinks.linkedin, desc: "Professional updates" },
                   { label: "Instagram", url: socialLinks.instagram, desc: "Behind the scenes" },
                   { label: "TikTok", url: socialLinks.tiktok, desc: "Short-form ideas" },
                   { label: "YouTube", url: socialLinks.youtube, desc: "Lectures & discussions" },
-                ].map((s) => (
+                ].filter((s): s is { label: string; url: string; desc: string } => Boolean(s.url)).map((s) => (
                   <a
                     key={s.label}
                     href={s.url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="flex items-center justify-between group"
                   >
                     <span className="text-gray-500 hover:text-white text-xs font-mono uppercase tracking-widest transition-colors group-hover:text-white">{s.label}</span>
@@ -872,7 +934,7 @@ const App: React.FC = () => {
 
           <div className="border-t border-haus-gray pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-800 text-xs font-mono">
-              © {new Date().getFullYear()} Hausdorff Space Collective. All rights reserved.
+              © {new Date().getFullYear()} Hausdorff Space Collective.
             </p>
             <p className="text-gray-800 text-xs font-mono italic">
               ∀ x ≠ y ∈ X, ∃ U ∋ x, V ∋ y : U ∩ V = ∅

@@ -18,7 +18,7 @@ app.options('/api/openrouter', cors());
 // OpenRouter proxy endpoint
 app.post('/api/openrouter', async (req, res) => {
   try {
-    const apiKey = process.env.VITE_OPENROUTER_API_KEY || process.env.OPENROUTER_API_KEY;
+    const apiKey = process.env.OPENROUTER_API_KEY || process.env.VITE_OPENROUTER_API_KEY;
     
     if (!apiKey) {
       console.error('OpenRouter API key not found');
@@ -31,7 +31,13 @@ app.post('/api/openrouter', async (req, res) => {
         'Authorization': `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(req.body),
+      // Mirror the production function: fixed model and token cap.
+      body: JSON.stringify({
+        messages: req.body?.messages,
+        temperature: req.body?.temperature ?? 0.7,
+        model: process.env.OPENROUTER_MODEL || 'deepseek/deepseek-chat',
+        max_tokens: 1500,
+      }),
     });
 
     const contentType = response.headers.get('content-type') || '';
