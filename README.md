@@ -35,7 +35,7 @@ The proxy pins the model (`OPENROUTER_MODEL`, default `deepseek/deepseek-chat`),
 All content is in `App.tsx`:
 
 - `socialLinks`: set a URL to show a link; `null` hides it.
-- `publications`: add `url` when a decomposition is published; entries without one show as "In preparation".
+- `publications`: empty until a decomposition is published; add `{ type, title, summary, url }` for each one. The section shows a short "in progress" note while the list is empty.
 - `noladUrl`: update if Nolad moves to a custom domain.
 
 Older deployment notes are in `docs/`.
