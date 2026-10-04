@@ -113,15 +113,15 @@ const App: React.FC = () => {
     {
       type: "Meetup",
       title: "Inaugural Session",
-      location: "August 7th Memorial Park, Nairobi",
+      location: "Nairobi (In Planning)",
       desc: "First convergence of the Abstract Chamber. Topology warm-up, proof presentations on metric spaces, and structured critical debate with assigned roles.",
-      status: "Upcoming",
-      statusColor: "text-green-400 border-green-400/30 bg-green-400/5",
+      status: "Planned",
+      statusColor: "text-haus-accent border-haus-accent/30 bg-haus-accent/5",
     },
     {
       type: "School Outreach",
-      title: "Informatics Olympiad Talk",
-      location: "Nairobi High School",
+      title: "Informatics & Math Talks",
+      location: "Secondary Schools, Nairobi (In Planning)",
       desc: "Introducing high school students to competitive programming and Mathematical Olympiad culture. Planting seeds for the next generation of rigorous thinkers in Kenya.",
       status: "Planned",
       statusColor: "text-haus-accent border-haus-accent/30 bg-haus-accent/5",
@@ -452,7 +452,7 @@ const App: React.FC = () => {
               <h3 className="text-xl text-white font-serif mb-3 relative z-10">The Abstract Chamber</h3>
               <p className="text-xs font-mono text-haus-accent uppercase tracking-widest mb-4 relative z-10">Physical Core</p>
               <p className="text-gray-400 text-sm leading-relaxed relative z-10">
-                The nucleus. Olympiad problems, advanced topology, algebra, and logic. Monthly meetings at August 7th Memorial Park. Proof presentations and high-rigor debate.
+                The nucleus. Olympiad problems, advanced topology, algebra, and logic. Regular physical meetings in Nairobi. Proof presentations and high-rigor debate.
               </p>
             </div>
 
@@ -724,7 +724,7 @@ const App: React.FC = () => {
           <div className="relative border-l border-haus-gray ml-3 md:ml-6 space-y-12 pb-4">
             {[
               { phase: "Phase 0", title: "Nucleus Formation", details: "Commit to 5–8 serious mathematicians for the Abstract Chamber core." },
-              { phase: "Phase 1", title: "First Convergence", details: "Schedule first physical meeting at August 7th Memorial Park. Enforce output & presentation norms from day one." },
+              { phase: "Phase 1", title: "First Convergence", details: "Schedule first physical meeting in Nairobi as the core forms. Enforce output & presentation norms from day one." },
               { phase: "Phase 2", title: "Digital Presence", details: "Launch Substack (Hausdorff Letters) + website. Publish first paper decompositions and patent analyses." },
               { phase: "Phase 3", title: "Public Expansion", details: "Open math camps, school outreach, and philosophy circles to the public. Invite aligned thinkers." },
             ].map((step, idx) => (
@@ -804,39 +804,28 @@ const App: React.FC = () => {
         </div>
       </section>
 
-      {/* ─── UPCOMING EVENT ─── */}
+      {/* ─── PHYSICAL SESSIONS & CONVERGENCE ─── */}
       <section id="events" className="py-24 px-6 max-w-4xl mx-auto text-center scroll-mt-20">
         <ScrambleHeader
-          text="Join the Next Convergence"
+          text="Physical Gatherings"
           className="text-3xl font-serif text-white mb-8"
           refCallback={addToReveal}
         />
-        <div className="inline-block border border-haus-gray bg-haus-black p-8 text-left max-w-md w-full relative group hover:border-haus-accent transition-colors" ref={addToReveal}>
+        <div className="inline-block border border-haus-gray bg-haus-black p-8 text-left max-w-lg w-full relative group hover:border-haus-accent transition-colors" ref={addToReveal}>
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-haus-black via-haus-accent to-haus-black"></div>
-          <p className="font-mono text-haus-accent text-xs mb-2">UPCOMING MEETING</p>
-          <h3 className="text-2xl text-white font-serif mb-1">Inaugural Session</h3>
-          <p className="text-gray-500 text-sm mb-6">Saturday Morning · August 7th Memorial Park, Nairobi</p>
-
-          <div className="space-y-3 mb-8">
-            {[
-              { time: "09:00", label: "Warm-up Puzzle" },
-              { time: "10:00", label: "Main Presentation (Topology)" },
-              { time: "11:30", label: "Critique & Assignments" },
-            ].map((item, i) => (
-              <div key={i} className="flex gap-3 text-sm text-gray-300">
-                <span className="font-mono text-gray-600">{item.time}</span>
-                <span>{item.label}</span>
-              </div>
-            ))}
-          </div>
+          <p className="font-mono text-haus-accent text-xs mb-2">IN PLANNING</p>
+          <h3 className="text-2xl text-white font-serif mb-2">Inaugural Physical Convergence</h3>
+          <p className="text-gray-400 text-sm mb-6 leading-relaxed">
+            Physical sessions in Nairobi are convened as participant cohorts assemble. Agenda details (topological puzzles, proof presentations, and structured debate) and coordinates are shared directly with confirmed members.
+          </p>
 
           <a
             href={membershipFormUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="block w-full bg-white text-black font-mono text-sm py-3 text-center hover:bg-gray-200 transition-colors uppercase tracking-widest"
           >
-            Confirm Attendance
+            Register Interest / Apply to Join
           </a>
         </div>
       </section>
