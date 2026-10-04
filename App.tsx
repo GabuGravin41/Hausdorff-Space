@@ -150,9 +150,9 @@ const App: React.FC = () => {
   const team = [
     {
       initials: "T²",
-      name: "Dalton Omondi",
-      role: "Founder · Mathematics & ML",
-      desc: "Founder of Hausdorff Space and Nolad. IMO alumnus passionate about topology, analysis, machine learning rigor, and building high-signal intellectual communities in Kenya.",
+      name: "Founder",
+      role: "IMO Alumnus · Mathematics",
+      desc: "International Mathematical Olympiad participant and the driving force behind Hausdorff Space. Passionate about topology, analysis, and building rigorous intellectual communities.",
     },
     {
       initials: "∀",
@@ -551,10 +551,7 @@ const App: React.FC = () => {
               <div className="md:w-1/3">
                 <p className="text-haus-accent font-mono text-xs uppercase tracking-widest mb-3">Machine learning · Open documentation</p>
                 <h3 className="text-4xl text-white font-serif mb-2 group-hover:text-haus-accent transition-colors">Nolad</h3>
-                <p className="text-gray-400 font-serif italic mb-4">Nothing Lost After Deadline</p>
-                <span className="inline-block border border-haus-gray text-gray-500 font-mono text-[11px] px-2.5 py-1 uppercase tracking-wider">
-                  Core Initiative by Dalton Omondi
-                </span>
+                <p className="text-gray-400 font-serif italic">Nothing Lost After Deadline</p>
               </div>
               <div className="md:w-2/3">
                 <p className="text-gray-300 leading-relaxed mb-4">
@@ -568,18 +565,18 @@ const App: React.FC = () => {
                     href={noladUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-haus-accent bg-haus-accent text-white font-mono text-xs px-5 py-3 hover:bg-transparent hover:text-haus-accent transition-all uppercase tracking-widest"
+                    className="inline-flex items-center gap-2 border border-haus-accent text-haus-accent font-mono text-xs px-5 py-3 hover:bg-haus-accent hover:text-white transition-all uppercase tracking-widest"
                   >
-                    Launch Nolad
+                    Open Nolad
                     <span>↗</span>
                   </a>
                   <a
                     href={noladGithubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-white/20 text-gray-300 font-mono text-xs px-5 py-3 hover:border-white hover:text-white transition-all uppercase tracking-widest"
+                    className="inline-flex items-center gap-2 border border-white/20 text-gray-400 font-mono text-xs px-5 py-3 hover:border-white hover:text-white transition-all uppercase tracking-widest"
                   >
-                    GitHub Repository
+                    GitHub
                     <span>↗</span>
                   </a>
                 </div>
@@ -819,13 +816,13 @@ const App: React.FC = () => {
             >
               Custom Amount — Email Us
             </a>
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-mono">
-              <a href={`mailto:${hausdorffEmail}`} className="text-gray-400 hover:text-haus-accent transition-colors">
-                Collective: {hausdorffEmail}
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-mono text-gray-500">
+              <a href={`mailto:${hausdorffEmail}`} className="hover:text-haus-accent transition-colors">
+                {hausdorffEmail}
               </a>
               <span className="text-gray-700 hidden sm:inline">·</span>
-              <a href={`mailto:${founderEmail}`} className="text-gray-400 hover:text-haus-accent transition-colors">
-                Founder: {founderEmail}
+              <a href={`mailto:${founderEmail}`} className="hover:text-haus-accent transition-colors">
+                {founderEmail}
               </a>
             </div>
           </div>
@@ -912,20 +909,14 @@ const App: React.FC = () => {
                   </a>
                 ))}
               </div>
-              <div className="mt-6 pt-6 border-t border-haus-gray space-y-2">
-                <p className="text-gray-600 font-mono text-xs uppercase tracking-widest mb-2">Direct Contact</p>
-                <div>
-                  <span className="text-gray-600 text-[11px] font-mono block">Collective</span>
-                  <a href={`mailto:${hausdorffEmail}`} className="text-gray-400 hover:text-haus-accent text-xs transition-colors font-mono">
-                    {hausdorffEmail}
-                  </a>
-                </div>
-                <div>
-                  <span className="text-gray-600 text-[11px] font-mono block">Founder (Dalton Omondi)</span>
-                  <a href={`mailto:${founderEmail}`} className="text-gray-400 hover:text-haus-accent text-xs transition-colors font-mono">
-                    {founderEmail}
-                  </a>
-                </div>
+              <div className="mt-6 pt-6 border-t border-haus-gray space-y-1">
+                <p className="text-gray-700 text-xs font-mono mb-2">Contact</p>
+                <a href={`mailto:${hausdorffEmail}`} className="block text-gray-500 hover:text-haus-accent text-xs transition-colors font-mono">
+                  {hausdorffEmail}
+                </a>
+                <a href={`mailto:${founderEmail}`} className="block text-gray-500 hover:text-haus-accent text-xs transition-colors font-mono">
+                  {founderEmail}
+                </a>
               </div>
             </div>
           </div>

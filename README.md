@@ -12,8 +12,8 @@ Projects of the collective:
   - Links configured in `App.tsx` (`noladUrl` & `noladGithubUrl`).
 
 Contact:
-- Collective: `hausdorfspaceT2@gmail.com`
-- Founder (Dalton Omondi): `daltonomondi588@gmail.com`
+- `hausdorfspaceT2@gmail.com`
+- `daltonomondi588@gmail.com`
 
 ## Stack
 
