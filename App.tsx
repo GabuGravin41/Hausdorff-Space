@@ -89,7 +89,7 @@ const App: React.FC = () => {
   const [mousePos, setMousePos] = useState({ x: -200, y: -200 });
   const revealRefs = useRef<(HTMLElement | null)[]>([]);
 
-  const hausdorffEmail = "hausdorfspaceT2@gmail.com";
+  const hausdorffEmail = "hausdorffspace2@gmail.com";
   const founderEmail = "daltonomondi588@gmail.com";
   const contactEmail = hausdorffEmail;
   const membershipFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLScmdopUeMBSdi4KKrpbeohZWvrQAGJPDW7n-HtUORa-lXnq0w/viewform?usp=publish-editor";

@@ -12,7 +12,7 @@ Projects of the collective:
   - Links configured in `App.tsx` (`noladUrl` & `noladGithubUrl`).
 
 Contact:
-- `hausdorfspaceT2@gmail.com`
+- `hausdorffspace2@gmail.com`
 - `daltonomondi588@gmail.com`
 
 ## Stack
