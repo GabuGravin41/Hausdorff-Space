@@ -6,7 +6,14 @@ Live: https://hausdorff-space.vercel.app
 
 Projects of the collective:
 
-- **Nolad — Nothing Lost After Deadline**: documented, deployable machine learning solutions from Kaggle competitions. https://nolad.vercel.app (the link lives in `App.tsx` as `noladUrl`).
+- **Nolad — Nothing Lost After Deadline**: documented, deployable machine learning solutions from Kaggle competitions.
+  - Live Platform: https://nolad.vercel.app
+  - GitHub Repository: https://github.com/GabuGravin41/Nolad
+  - Links configured in `App.tsx` (`noladUrl` & `noladGithubUrl`).
+
+Contact:
+- Collective: `hausdorfspaceT2@gmail.com`
+- Founder (Dalton Omondi): `daltonomondi588@gmail.com`
 
 ## Stack
 

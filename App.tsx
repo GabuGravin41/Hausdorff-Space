@@ -89,11 +89,14 @@ const App: React.FC = () => {
   const [mousePos, setMousePos] = useState({ x: -200, y: -200 });
   const revealRefs = useRef<(HTMLElement | null)[]>([]);
 
-  const contactEmail = "hausdorfspaceT2@gmail.com";
+  const hausdorffEmail = "hausdorfspaceT2@gmail.com";
+  const founderEmail = "daltonomondi588@gmail.com";
+  const contactEmail = hausdorffEmail;
   const membershipFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLScmdopUeMBSdi4KKrpbeohZWvrQAGJPDW7n-HtUORa-lXnq0w/viewform?usp=publish-editor";
 
   // Nolad (Nothing Lost After Deadline) — the collective's ML documentation project.
   const noladUrl = "https://nolad.vercel.app";
+  const noladGithubUrl = "https://github.com/GabuGravin41/Nolad";
 
   // Set a URL to show the link. Links left as null are hidden rather than
   // pointing at a platform's home page.
@@ -147,9 +150,9 @@ const App: React.FC = () => {
   const team = [
     {
       initials: "T²",
-      name: "Founder",
-      role: "IMO Alumnus · Mathematics",
-      desc: "International Mathematical Olympiad participant and the driving force behind Hausdorff Space. Passionate about topology, analysis, and building rigorous intellectual communities.",
+      name: "Dalton Omondi",
+      role: "Founder · Mathematics & ML",
+      desc: "Founder of Hausdorff Space and Nolad. IMO alumnus passionate about topology, analysis, machine learning rigor, and building high-signal intellectual communities in Kenya.",
     },
     {
       initials: "∀",
@@ -168,9 +171,9 @@ const App: React.FC = () => {
   const navLinks = [
     { label: 'Manifesto', href: '#manifesto' },
     { label: 'Team', href: '#team' },
+    { label: 'Projects', href: '#projects' },
     { label: 'Publications', href: '#publications' },
     { label: 'Activities', href: '#activities' },
-    { label: 'Projects', href: '#projects' },
     { label: 'Colloquium', href: '#colloquium' },
     { label: 'Support', href: '#support' },
   ];
@@ -539,11 +542,8 @@ const App: React.FC = () => {
             <p className="text-gray-500 font-mono text-xs uppercase tracking-widest">Work that outlives the meeting</p>
           </div>
 
-          <a
-            href={noladUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block border border-haus-gray p-8 md:p-12 bg-haus-black hover:border-haus-accent transition-all group relative overflow-hidden"
+          <div
+            className="border border-haus-gray p-8 md:p-12 bg-haus-black hover:border-haus-accent transition-all group relative overflow-hidden"
             ref={addToReveal}
           >
             <div className="absolute top-0 left-0 h-0.5 w-0 group-hover:w-full bg-gradient-to-r from-haus-accent to-transparent transition-all duration-500"></div>
@@ -551,21 +551,41 @@ const App: React.FC = () => {
               <div className="md:w-1/3">
                 <p className="text-haus-accent font-mono text-xs uppercase tracking-widest mb-3">Machine learning · Open documentation</p>
                 <h3 className="text-4xl text-white font-serif mb-2 group-hover:text-haus-accent transition-colors">Nolad</h3>
-                <p className="text-gray-400 font-serif italic">Nothing Lost After Deadline</p>
+                <p className="text-gray-400 font-serif italic mb-4">Nothing Lost After Deadline</p>
+                <span className="inline-block border border-haus-gray text-gray-500 font-mono text-[11px] px-2.5 py-1 uppercase tracking-wider">
+                  Core Initiative by Dalton Omondi
+                </span>
               </div>
               <div className="md:w-2/3">
                 <p className="text-gray-300 leading-relaxed mb-4">
                   Kaggle competitions produce some of the strongest machine learning solutions in existence, built under hard limits on compute and inference time. When a competition closes, those solutions are left in forum threads and notebooks, and most are never read again.
                 </p>
-                <p className="text-gray-400 text-sm leading-relaxed mb-6">
+                <p className="text-gray-400 text-sm leading-relaxed mb-8">
                   Nolad documents the deployable ones. Each report explains the domain problem, the data, every technique from its mathematics up, and what it would take to run the solution in a clinic, a lab or a factory. Code and data stay with their authors; Nolad links to them and credits the people who built them.
                 </p>
-                <span className="inline-flex items-center gap-2 border border-haus-accent text-haus-accent font-mono text-xs px-4 py-3 group-hover:bg-haus-accent group-hover:text-white transition-all uppercase tracking-widest">
-                  Open Nolad <span>↗</span>
-                </span>
+                <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href={noladUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 border border-haus-accent bg-haus-accent text-white font-mono text-xs px-5 py-3 hover:bg-transparent hover:text-haus-accent transition-all uppercase tracking-widest"
+                  >
+                    Launch Nolad
+                    <span>↗</span>
+                  </a>
+                  <a
+                    href={noladGithubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 border border-white/20 text-gray-300 font-mono text-xs px-5 py-3 hover:border-white hover:text-white transition-all uppercase tracking-widest"
+                  >
+                    GitHub Repository
+                    <span>↗</span>
+                  </a>
+                </div>
               </div>
             </div>
-          </a>
+          </div>
         </div>
       </section>
 
@@ -782,7 +802,7 @@ const App: React.FC = () => {
             ].map((tier, i) => (
               <a
                 key={i}
-                href={`mailto:${contactEmail}?subject=${encodeURIComponent(`Donation - ${tier.label}`)}&body=${encodeURIComponent(`Hi Hausdorff Space, I would like to donate ${tier.amount} (${tier.label}: ${tier.desc.toLowerCase()}).`)}`}
+                href={`mailto:${hausdorffEmail}?cc=${founderEmail}&subject=${encodeURIComponent(`Donation - ${tier.label}`)}&body=${encodeURIComponent(`Hi Hausdorff Space, I would like to donate ${tier.amount} (${tier.label}: ${tier.desc.toLowerCase()}).`)}`}
                 className="border border-haus-gray p-4 text-center hover:border-haus-accent hover:bg-neutral-900/40 transition-all group"
               >
                 <div className="text-white font-mono font-bold text-lg mb-1 group-hover:text-haus-accent transition-colors">{tier.amount}</div>
@@ -794,12 +814,20 @@ const App: React.FC = () => {
 
           <div className="text-center" ref={addToReveal}>
             <a
-              href={`mailto:${contactEmail}?subject=${encodeURIComponent('Custom Donation - Hausdorff Space')}&body=${encodeURIComponent("Hi Hausdorff Space, I'd like to contribute a custom amount.")}`}
+              href={`mailto:${hausdorffEmail}?cc=${founderEmail}&subject=${encodeURIComponent('Custom Donation - Hausdorff Space')}&body=${encodeURIComponent("Hi Hausdorff Space, I'd like to contribute a custom amount.")}`}
               className="inline-block border border-white/20 text-gray-400 font-mono text-xs px-6 py-3 hover:border-haus-accent hover:text-haus-accent transition-all uppercase tracking-widest"
             >
               Custom Amount — Email Us
             </a>
-            <p className="text-gray-700 text-xs mt-4 font-mono">{contactEmail}</p>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-mono">
+              <a href={`mailto:${hausdorffEmail}`} className="text-gray-400 hover:text-haus-accent transition-colors">
+                Collective: {hausdorffEmail}
+              </a>
+              <span className="text-gray-700 hidden sm:inline">·</span>
+              <a href={`mailto:${founderEmail}`} className="text-gray-400 hover:text-haus-accent transition-colors">
+                Founder: {founderEmail}
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -864,7 +892,8 @@ const App: React.FC = () => {
               <h4 className="text-gray-400 font-mono text-xs uppercase tracking-widest mb-4">Follow the Work</h4>
               <div className="space-y-3">
                 {[
-                  { label: "Nolad", url: noladUrl, desc: "ML solutions, documented" },
+                  { label: "Nolad (Live)", url: noladUrl, desc: "ML solutions, documented" },
+                  { label: "Nolad (GitHub)", url: noladGithubUrl, desc: "Open-source repository" },
                   { label: "Substack", url: socialLinks.substack, desc: "Essays & paper decompositions" },
                   { label: "LinkedIn", url: socialLinks.linkedin, desc: "Professional updates" },
                   { label: "Instagram", url: socialLinks.instagram, desc: "Behind the scenes" },
@@ -883,11 +912,20 @@ const App: React.FC = () => {
                   </a>
                 ))}
               </div>
-              <div className="mt-6 pt-6 border-t border-haus-gray">
-                <p className="text-gray-700 text-xs font-mono mb-1">Contact</p>
-                <a href={`mailto:${contactEmail}`} className="text-gray-500 hover:text-haus-accent text-xs transition-colors font-mono">
-                  {contactEmail}
-                </a>
+              <div className="mt-6 pt-6 border-t border-haus-gray space-y-2">
+                <p className="text-gray-600 font-mono text-xs uppercase tracking-widest mb-2">Direct Contact</p>
+                <div>
+                  <span className="text-gray-600 text-[11px] font-mono block">Collective</span>
+                  <a href={`mailto:${hausdorffEmail}`} className="text-gray-400 hover:text-haus-accent text-xs transition-colors font-mono">
+                    {hausdorffEmail}
+                  </a>
+                </div>
+                <div>
+                  <span className="text-gray-600 text-[11px] font-mono block">Founder (Dalton Omondi)</span>
+                  <a href={`mailto:${founderEmail}`} className="text-gray-400 hover:text-haus-accent text-xs transition-colors font-mono">
+                    {founderEmail}
+                  </a>
+                </div>
               </div>
             </div>
           </div>
