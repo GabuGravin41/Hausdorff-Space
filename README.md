@@ -1,15 +1,17 @@
 # Hausdorff Space
 
-Website of Hausdorff Space, a Nairobi intellectual collective: mathematics, science, philosophy, and public decompositions of research papers and patents.
+Website of Hausdorff Space, a Nairobi intellectual collective: mathematics, engineering, machine learning, and first-principles technical documentation.
 
 Live: https://hausdorff-space.vercel.app
 
 Projects of the collective:
 
 - **Nolad — Nothing Lost After Deadline**: documented, deployable machine learning solutions from Kaggle competitions.
-  - Live Platform: https://nolad.vercel.app
+  - Live Platform: https://nolad-sigma.vercel.app
   - GitHub Repository: https://github.com/GabuGravin41/Nolad
-  - Links configured in `App.tsx` (`noladUrl` & `noladGithubUrl`).
+- **Nolad Lab — Interactive Mechanics & Control Systems**: browser-based Rust/WASM physics & control laboratory with progressive-depth derivations and problem sets.
+  - Live Platform: https://nolad-lab.vercel.app
+  - GitHub Repository: https://github.com/GabuGravin41/nolad-lab
 
 Contact:
 - `hausdorffspace2@gmail.com`
@@ -41,8 +43,6 @@ The proxy pins the model (`OPENROUTER_MODEL`, default `deepseek/deepseek-chat`),
 
 All content is in `App.tsx`:
 
-- `socialLinks`: set a URL to show a link; `null` hides it.
-- `publications`: empty until a decomposition is published; add `{ type, title, summary, url }` for each one. The section shows a short "in progress" note while the list is empty.
-- `noladUrl`: update if Nolad moves to a custom domain.
+- `noladUrl` / `noladLabUrl`: update if either project moves to a custom domain.
 
 Older deployment notes are in `docs/`.
