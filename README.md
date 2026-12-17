@@ -9,8 +9,9 @@ Projects of the collective:
 - **Nolad — Nothing Lost After Deadline**: documented, deployable machine learning solutions from Kaggle competitions.
   - Live Platform: https://nolad-sigma.vercel.app
   - GitHub Repository: https://github.com/GabuGravin41/Nolad
-- **Nolad Lab — Interactive Mechanics & Control Systems**: browser-based Rust/WASM physics & control laboratory with progressive-depth derivations and problem sets.
+- **Nolad Lab — Interactive Mechanics & Control Systems**: browser-based Rust/WASM mechanics and control laboratory featuring 3 interactive systems (including a coupled multi-body mechanism with an exact-mesh rack-pinion gear train and live force-flow inspection), 12 foundational theory modules, and 20 worked problems.
   - Live Platform: https://nolad-lab.vercel.app
+  - Contribute: https://nolad-lab.vercel.app/contribute
   - GitHub Repository: https://github.com/GabuGravin41/nolad-lab
 
 Contact:

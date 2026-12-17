@@ -9,10 +9,33 @@ dotenv.config();
 
 const app = express();
 const PORT = 3001;
+const MAX_TOKENS = 1500;
+const MAX_INPUT_CHARS = 12000;
+
+function sanitize(body) {
+  if (!body || typeof body !== 'object') return null;
+  const { messages, temperature } = body;
+  if (!Array.isArray(messages) || messages.length === 0 || messages.length > 4) return null;
+  let total = 0;
+  const clean = [];
+  for (const m of messages) {
+    if (!m || typeof m !== 'object') return null;
+    const { role, content } = m;
+    if ((role !== 'system' && role !== 'user') || typeof content !== 'string') return null;
+    total += content.length;
+    clean.push({ role, content });
+  }
+  if (total > MAX_INPUT_CHARS) return null;
+  const t =
+    typeof temperature === 'number' && Number.isFinite(temperature) && temperature >= 0 && temperature <= 1.5
+      ? temperature
+      : 0.7;
+  return { messages: clean, temperature: t };
+}
 
 // Middleware
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '32kb' }));
 app.options('/api/openrouter', cors());
 
 // OpenRouter proxy endpoint
@@ -25,6 +48,13 @@ app.post('/api/openrouter', async (req, res) => {
       return res.status(500).json({ error: 'API configuration missing' });
     }
 
+    const payload = sanitize(req.body);
+    if (!payload) {
+      return res.status(400).json({
+        error: 'Invalid request: send 1–4 system/user messages, at most 12,000 characters in total.',
+      });
+    }
+
     const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: {
@@ -33,10 +63,10 @@ app.post('/api/openrouter', async (req, res) => {
       },
       // Mirror the production function: fixed model and token cap.
       body: JSON.stringify({
-        messages: req.body?.messages,
-        temperature: req.body?.temperature ?? 0.7,
+        messages: payload.messages,
+        temperature: payload.temperature,
         model: process.env.OPENROUTER_MODEL || 'deepseek/deepseek-chat',
-        max_tokens: 1500,
+        max_tokens: MAX_TOKENS,
       }),
     });
 
